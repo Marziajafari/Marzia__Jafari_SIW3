@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block body_class %}course-detail-body{% endblock %}
+
+{% block content %}
+<div class="container course-detail-page"> 
+
+    <div class="course-card">
+
+        <div class="left"> 
+            <div class="title">{{ course.title }}</div>
+
+            <div class="desc"> 
+                {{ course.description }}
+            </div>
+
+            <div class="tags">  # tag is a class for styling the category and instructor info
+                <div class="tag"><i class="fa-solid fa-book-open"></i> {{ course.category }}</div> # i is for icons, using Font Awesome for category and instructor icons
+                <div class="tag"><i class="fa-solid fa-chalkboard-teacher"></i> {{ course.instructor }}</div>
+                {% if course.approved %}
+                    <div class="tag tag-approved"><i class="fa-solid fa-check-circle"></i> Approved</div>
+                {% else %}
+                    <div class="tag tag-pending"><i class="fa-solid fa-hourglass-half"></i> Pending</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="price">$49</div>
+            <a href="#" class="btn">Enroll Now</a> # # means still there is link yet
+        </div>
+
+    </div>
+
+    <a class="back" href="{% url 'course_list' %}">← Back to Courses</a>
+
+</div>
+
+{% endblock %}

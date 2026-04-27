@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">  
+    <div class="form-card">
+        <h2>Delete Course</h2>
+        <p>Are you sure you want to delete "{{ course.title }}"?</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            <button type="submit" class="btn-primary">Yes, delete course</button>  # specific style for btn
+            <a href="{% url 'course_detail' course.id %}" class="btn">Cancel</a>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

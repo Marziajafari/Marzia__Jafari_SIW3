@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="hero">
+    
+
+    <h1>
+    Master New Skills with <br>
+    <span class="brand">EduCatalog</span>
+</h1>
+
+    <p>
+        Explore our curated collection of online courses taught by industry experts.
+        From web development to design, we have everything you need to succeed.
+    </p>
+
+    <div class="buttons">
+        <a href="{% url 'course_list' %}" class="btn btn-primary">Browse Courses</a>
+        <a href="{% url 'create_course' %}" class="btn btn-secondary">Add Your Course</a>
+    </div>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <i class="fas fa-layer-group"></i>
+        <h3>Diverse Categories</h3>
+        <p>Explore courses across multiple domains.</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-chalkboard-teacher"></i>
+        <h3>Expert Instructors</h3>
+        <p>Learn from experienced professionals.</p>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-clock"></i>
+        <h3>Flexible Learning</h3>
+        <p>Learn anytime at your own pace.</p>
+    </div>
+</div>
+
+<div class="cta">
+    <h2>Ready to start learning?</h2>
+    <p>Join thousands of students already improving their careers.</p>
+
+    <a href="{% url 'course_list' %}" class="btn btn-primary">View All Courses</a>
+</div>
+
+{% endblock %}

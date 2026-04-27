@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EduCatalog</title>
+    <!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-p5M0K0qWkj3Rl0Z7qQFek6Q0Lf1ClQ8/qkQzlRmW4pH7K4fK1Bh7y0C7L5n/ja7h3kmFbz6w8mV2v3MvV7n1sw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'courses/style.css' %}"> 
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+<header class="navbar">
+    <div class="logo"><i class="fa-solid fa-graduation-cap"></i> EduCatalog</div>
+    <nav>
+        <a href="{% url 'home' %}"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="{% url 'course_list' %}"><i class="fa-solid fa-book-open"></i> Courses</a>
+        <a href="{% url 'teacher_list' %}"><i class="fa-solid fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="{% url 'create_course' %}"><i class="fa-solid fa-circle-plus"></i> Add Course</a>
+
+        {% if user.is_authenticated %}
+            <span class="user"><i class="fa-solid fa-user"></i> {{ user.username }}</span>
+            <form action="{% url 'logout' %}" method="POST" class="logout-form"> 
+    {% csrf_token %}
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+</form>
+        {% else %}
+            <a href="{% url 'login' %}">Login</a>
+        {% endif %}
+    </nav>
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer>
+    <p>© 2026 EduCatalog</p>
+</footer>
+
+</body>
+</html>

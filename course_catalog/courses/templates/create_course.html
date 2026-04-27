@@ -1,0 +1,30 @@
+% extends 'base.html' %}
+
+{% block content %}
+
+<div class="form-container">
+    <div class="form-card">
+        <h2><i class="fa-solid fa-circle-plus"></i> Add New Course</h2>
+        <p class="subtitle">Fill in the details to create a course</p>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Title</label>
+            {{ form.title }}
+
+            <label>Description</label>
+            {{ form.description }}
+
+            <label>Category</label>
+            {{ form.category }}
+
+            <label>Instructor</label>
+            {{ form.instructor }}
+
+            <button type="submit" class="btn-primary">Save Course</button>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
